@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import SiteFavicon from "./SiteFavicon.svelte";
   import { defaultBookmarks, type Bookmark } from "../data/bookmarks";
-  import { exportBookmarks, parseBookmarks } from "../utils/bookmarks";
+  import { parseBookmarks } from "../utils/bookmarks";
 
   const storageKey = "yukina-website-directory";
   let imported: Bookmark[] = [];
@@ -51,54 +51,6 @@
       message = "无法读取此浏览器中的书签记录。";
     }
   });
-
-  async function importFile(event: Event) {
-    const input = event.currentTarget as HTMLInputElement;
-    const file = input.files?.[0];
-    if (!file) return;
-    input.value = "";
-    try {
-      const entries = parseBookmarks(await file.text());
-      if (!entries.length) {
-        message = "未找到可导入的网页书签，请选择浏览器导出的 HTML 文件。";
-        return;
-      }
-
-      const keyFor = (entry: Bookmark) => JSON.stringify([entry.folders, new URL(entry.url).href]);
-      const keys = new Set([...defaultBookmarks, ...imported].map(keyFor));
-      const added = entries.filter((entry) => {
-        const key = keyFor(entry);
-        if (keys.has(key)) return false;
-        keys.add(key);
-        return true;
-      });
-
-      if (!added.length) {
-        message = "这些书签已经在导航中。";
-        return;
-      }
-      imported = [...imported, ...added];
-      selected = [];
-      query = "";
-      message = `已导入 ${added.length} 个书签。`;
-      try {
-        localStorage.setItem(storageKey, exportBookmarks(imported));
-      } catch {
-        message += " 浏览器无法保存本次导入，请在离开页面前导出。";
-      }
-    } catch {
-      message = "无法读取书签文件。";
-    }
-  }
-
-  function saveFile() {
-    const url = URL.createObjectURL(new Blob([exportBookmarks(bookmarks)], { type: "text/html;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "website-bookmarks.html";
-    link.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
 </script>
 
 <div class="directory">
@@ -129,13 +81,6 @@
     <div class="panel toolbar">
       <label for="directory-query">搜索网站</label>
       <input id="directory-query" type="search" placeholder="输入名称、网址或分类" bind:value={query} />
-      <div class="actions">
-        <label class="import">
-          <input type="file" accept=".html,.htm,text/html" aria-label="导入浏览器书签" onchange={importFile} />
-          <span>导入书签</span>
-        </label>
-        <button type="button" onclick={saveFile}>导出全部书签</button>
-      </div>
       <p class="status" role="status">{message || `共 ${matches.length} 个网站`}</p>
     </div>
 
@@ -179,17 +124,12 @@
   }
   .category-button.active { color: var(--primary-color); }
   .subgroups { padding-left: .8rem; }
-  button, .import span { cursor: pointer; border-radius: .6rem; padding: .45rem .7rem; }
+  button { cursor: pointer; border-radius: .6rem; padding: .45rem .7rem; }
   .filter { display: block; width: 100%; text-align: left; overflow-wrap: anywhere; }
   .filter[aria-pressed="true"] { color: var(--primary-color); font-weight: 700; }
   .toolbar { display: grid; gap: .65rem; }
   .toolbar > label { font-weight: 600; }
   input[type="search"] { width: 100%; padding: .6rem .75rem; background: transparent; border: 1px solid; border-radius: .6rem; }
-  .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .actions button, .import span { border: 1px solid; display: inline-block; }
-  .import { position: relative; }
-  .import input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
-  .import:focus-within span { outline: 2px solid var(--primary-color); outline-offset: 2px; }
   .status, small { opacity: .75; font-size: .875rem; }
   .results { min-width: 0; }
   .category { margin-top: 1.5rem; }

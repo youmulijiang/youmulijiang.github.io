@@ -42,39 +42,3 @@ export function parseBookmarks(html: string): Bookmark[] {
     }
   });
 }
-
-export function exportBookmarks(bookmarks: Bookmark[]): string {
-  const escape = (value: string) =>
-    value
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
-
-  function render(entries: Bookmark[], depth: number): string {
-    const folders = new Map<string, Bookmark[]>();
-    const lines = entries.flatMap((entry) => {
-      const folder = entry.folders[depth];
-      if (!folder)
-        return [
-          `<DT><A HREF="${escape(entry.url)}">${escape(entry.title)}</A>`,
-        ];
-      const group = folders.get(folder) ?? [];
-      group.push(entry);
-      folders.set(folder, group);
-      return [];
-    });
-    for (const [folder, entries] of folders) {
-      lines.push(`<DT><H3>${escape(folder)}</H3>`, render(entries, depth + 1));
-    }
-    return ["<DL><p>", ...lines, "</DL><p>"].join("\n");
-  }
-
-  return [
-    "<!DOCTYPE NETSCAPE-Bookmark-file-1>",
-    '<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">',
-    "<TITLE>Bookmarks</TITLE>",
-    "<H1>Bookmarks</H1>",
-    render(bookmarks, 0),
-  ].join("\n");
-}

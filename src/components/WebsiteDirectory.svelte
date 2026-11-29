@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import SiteFavicon from "./SiteFavicon.svelte";
   import { defaultBookmarks, type Bookmark } from "../data/bookmarks";
   import { exportBookmarks, parseBookmarks } from "../utils/bookmarks";
 
@@ -7,7 +8,13 @@
   let imported: Bookmark[] = [];
   let query = "";
   let selected: string[] = [];
+  let expandedCategory = '';
   let message = "";
+
+  function selectCategory(category: string) {
+    selected = [category];
+    expandedCategory = expandedCategory === category ? "" : category;
+  }
 
   function organize(bookmarks: Bookmark[]) {
     const categories = new Map<string, Map<string, Bookmark[]>>();
@@ -99,17 +106,22 @@
     <h2>导航目录</h2>
     <button class="filter" aria-pressed={selected.length === 0} onclick={() => (selected = [])}>全部网站</button>
     {#each [...categories] as [category, groups] (category)}
-      <details>
-        <summary>{category}</summary>
-        <div class="subgroups">
-          <button class="filter" aria-pressed={selected.length === 1 && selected[0] === category}
-            onclick={() => (selected = [category])}>全部{category}</button>
-          {#each [...groups.keys()].filter(Boolean) as group (group)}
-            <button class="filter" aria-pressed={selected[0] === category && selected[1] === group}
-              onclick={() => (selected = [category, group])}>{group}</button>
-          {/each}
-        </div>
-      </details>
+      <div class="category-filter">
+        <button class="filter category-button" class:active={selected[0] === category}
+          aria-expanded={expandedCategory === category}
+          onclick={() => selectCategory(category)}>
+          <span>{category}</span>
+          <span aria-hidden="true">{expandedCategory === category ? "−" : "+"}</span>
+        </button>
+        {#if expandedCategory === category}
+          <div class="subgroups">
+            {#each [...groups.keys()].filter(Boolean) as group (group)}
+              <button class="filter" aria-pressed={selected[0] === category && selected[1] === group}
+                onclick={() => (selected = [category, group])}>{group}</button>
+            {/each}
+          </div>
+        {/if}
+      </div>
     {/each}
   </aside>
 
@@ -135,7 +147,10 @@
           <div class="cards">
             {#each entries as bookmark}
               <a class="card" href={bookmark.url} target="_blank" rel="noopener noreferrer">
-                <strong>{bookmark.title}</strong>
+                <div class="card-title">
+                  <SiteFavicon url={bookmark.url} title={bookmark.title} />
+                  <strong>{bookmark.title}</strong>
+                </div>
                 {#if bookmark.description}<span>{bookmark.description}</span>{/if}
                 <small>{new URL(bookmark.url).hostname}</small>
               </a>
@@ -155,7 +170,14 @@
   aside { align-self: start; }
   h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: .65rem; }
   h3 { font-weight: 600; margin-block: 1rem .55rem; }
-  summary { cursor: pointer; padding: .55rem; font-weight: 600; }
+  .category-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    font-weight: 600;
+  }
+  .category-button.active { color: var(--primary-color); }
   .subgroups { padding-left: .8rem; }
   button, .import span { cursor: pointer; border-radius: .6rem; padding: .45rem .7rem; }
   .filter { display: block; width: 100%; text-align: left; overflow-wrap: anywhere; }
@@ -174,6 +196,12 @@
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; }
   .card { display: flex; flex-direction: column; gap: .35rem; overflow-wrap: anywhere; border: 1px solid transparent; }
   .card:hover, .card:focus-visible { border-color: var(--primary-color); }
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin-bottom: .2rem;
+  }
   .card span { font-size: .9rem; }
   .card small { margin-top: auto; }
   @media (min-width: 768px) {

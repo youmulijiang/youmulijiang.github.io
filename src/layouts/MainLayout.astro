@@ -12,6 +12,7 @@ export interface Props {
   subTitle?: string;
   bannerImage?: string;
   slug?: string;
+  showSidebar?: boolean;
 }
 
 const props = Astro.props;
@@ -32,12 +33,17 @@ const props = Astro.props;
   }
 
   <div class="main-container my-10">
-    <div class="flex flex-row items-start xl:space-x-4">
+    <div class="flex flex-row items-start xl:gap-4">
       <div class="side-bar">
         <SideBar />
       </div>
       <div class="transition-leaving w-full space-y-8">
-        <main class="content onload-animation">
+        <main
+          class:list={[
+            "onload-animation",
+            props.showSidebar === false ? "full-width" : "content",
+          ]}
+        >
           <slot />
         </main>
         <Footer />
@@ -54,6 +60,10 @@ const props = Astro.props;
 
   .side-bar {
     @apply hidden min-w-[248px] xl:block;
+  }
+
+  .main-container:has(main.full-width) .side-bar {
+    display: none;
   }
 
   .content {

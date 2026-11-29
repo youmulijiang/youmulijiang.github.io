@@ -22,6 +22,10 @@ const YukinaConfig: Configuration = {
       href: "/archive",
     },
     {
+      nameKey: I18nKeys.nav_bar_directory,
+      href: "/nav/",
+    },
+    {
       nameKey: I18nKeys.nav_bar_about,
       href: "/about",
     },

@@ -1,0 +1,8 @@
+---
+import Main from "../layouts/MainLayout.astro";
+import WebsiteDirectory from "../components/WebsiteDirectory.svelte";
+---
+
+<Main title="网址导航" showSidebar={false}>
+  <WebsiteDirectory client:load />
+</Main>

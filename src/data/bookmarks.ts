@@ -388,6 +388,134 @@ const groups: [string, string, [string, string, string][]][] = [
       ["Freesound", "https://freesound.org/", "社区音效素材，下载通常需要账号"],
     ],
   ],
+  [
+    "产品",
+    "产品发现与竞品",
+    [
+      [
+        "Product Hunt",
+        "https://www.producthunt.com/",
+        "浏览新发布的科技产品与社区讨论",
+      ],
+      [
+        "AlternativeTo",
+        "https://alternativeto.net/",
+        "按平台和功能查找软件替代品",
+      ],
+      ["G2", "https://www.g2.com/", "查看软件分类和用户评价，辅助竞品比较"],
+      ["少数派", "https://sspai.com/", "中文数字产品、应用体验与效率工具"],
+    ],
+  ],
+  [
+    "产品",
+    "产品方法与用户体验",
+    [
+      [
+        "人人都是产品经理",
+        "https://www.woshipm.com/",
+        "中文产品策划、运营和用户研究文章",
+      ],
+      [
+        "Nielsen Norman Group",
+        "https://www.nngroup.com/articles/",
+        "可用性、交互设计和用户研究文章",
+      ],
+      [
+        "Atlassian Team Playbook",
+        "https://www.atlassian.com/team-playbook",
+        "团队协作、需求梳理与决策活动指南",
+      ],
+      [
+        "SVPG",
+        "https://www.svpg.com/articles/",
+        "产品发现、产品战略与团队管理文章",
+      ],
+    ],
+  ],
+  [
+    "产品",
+    "原型与协作工具",
+    [
+      ["Figma", "https://www.figma.com/", "界面原型、设计协作与评审"],
+      ["墨刀", "https://modao.cc/", "中文产品原型与交互演示工具"],
+      ["Miro", "https://miro.com/", "在线白板，用于需求梳理和用户旅程绘制"],
+      ["Notion", "https://www.notion.com/", "整理产品文档、需求和项目资料"],
+    ],
+  ],
+  [
+    "硬件",
+    "装机与规格",
+    [
+      ["PCPartPicker", "https://pcpartpicker.com/", "装机清单与配件兼容性检查"],
+      [
+        "TechPowerUp GPU 数据库",
+        "https://www.techpowerup.com/gpu-specs/",
+        "按型号查询显卡规格和相对性能",
+      ],
+      [
+        "Intel 产品规格",
+        "https://ark.intel.com/",
+        "查询 Intel 处理器、芯片组及其他产品规格",
+      ],
+      [
+        "AMD 处理器规格",
+        "https://www.amd.com/en/products/specifications/processors.html",
+        "对比 AMD 处理器的官方规格",
+      ],
+    ],
+  ],
+  [
+    "硬件",
+    "评测与维修",
+    [
+      [
+        "Notebookcheck",
+        "https://www.notebookcheck.net/",
+        "笔记本、移动设备与硬件性能评测",
+      ],
+      [
+        "Gamers Nexus",
+        "https://gamersnexus.net/",
+        "桌面硬件性能、散热和功耗测试",
+      ],
+      [
+        "超能网",
+        "https://www.expreview.com/",
+        "中文电脑硬件资讯、评测与装机内容",
+      ],
+      [
+        "iFixit",
+        "https://www.ifixit.com/Guide",
+        "按设备型号查找拆解和维修指南",
+      ],
+    ],
+  ],
+  [
+    "硬件",
+    "开发板与电子制作",
+    [
+      [
+        "Raspberry Pi 文档",
+        "https://www.raspberrypi.com/documentation/",
+        "树莓派和 Pico 的官方使用文档",
+      ],
+      [
+        "Arduino 文档",
+        "https://docs.arduino.cc/",
+        "Arduino 开发板、库和入门项目文档",
+      ],
+      [
+        "Espressif 文档",
+        "https://docs.espressif.com/",
+        "ESP32 系列芯片与开发框架的官方资料",
+      ],
+      [
+        "Adafruit Learning System",
+        "https://learn.adafruit.com/",
+        "传感器、微控制器和电子制作教程",
+      ],
+    ],
+  ],
 ];
 
 export const defaultBookmarks: Bookmark[] = groups.flatMap(

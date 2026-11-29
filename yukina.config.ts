@@ -10,7 +10,7 @@ const YukinaConfig: Configuration = {
 
   site: "https://youmulijiang.github.io",
 
-  locale: "zh-cn", // set for website language and date format
+  locale: "zh-CN", // set for website language and date format
 
   navigators: [
     {
